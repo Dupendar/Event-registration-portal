@@ -1,0 +1,46 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h1>Event Registration Portal</h1>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Enter username"
+          [class.invalid]="username?.invalid && username?.touched"
+        />
+        <div class="error-text" *ngIf="username?.invalid && username?.touched">
+          <span *ngIf="username?.errors?.['required']">Username is required.</span>
+          <span *ngIf="username?.errors?.['minlength']">Username must be at least 3 characters.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+          [class.invalid]="password?.invalid && password?.touched"
+        />
+        <div class="error-text" *ngIf="password?.invalid && password?.touched">
+          <span *ngIf="password?.errors?.['required']">Password is required.</span>
+          <span *ngIf="password?.errors?.['minlength']">Password must be at least 4 characters.</span>
+        </div>
+      </div>
+
+      <div class="error-text login-failed" *ngIf="loginFailed">
+        Invalid username or password. Try admin / admin123.
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width">Login</button>
+    </form>
+
+    <p class="hint">Demo credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+  </div>
+</div>

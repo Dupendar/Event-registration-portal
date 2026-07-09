@@ -1,0 +1,24 @@
+<div class="dashboard-wrapper">
+  <header class="topbar">
+    <h2>Event Registration Portal</h2>
+    <div class="user-info">
+      <span>Welcome, <strong>{{ username }}</strong></span>
+      <button class="btn btn-secondary" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="card summary-card">
+      <h3>Total Registered Participants</h3>
+      <p class="big-number">{{ totalParticipants }}</p>
+    </div>
+
+    <div class="card action-card">
+      <h3>Manage Event Registrations</h3>
+      <p>Add new participants, view the participant list, and remove records.</p>
+      <button class="btn btn-primary" (click)="goToEventRegistration()">
+        Go to Event Registration
+      </button>
+    </div>
+  </main>
+</div>
